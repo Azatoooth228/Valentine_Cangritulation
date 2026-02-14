@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Лены 💖</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        @import url(https://fonts.googleapis.com/css?family=Pacifico);
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url(https://subtlepatterns.com/patterns/noise_lines.png);
+            font-family: 'Pacifico', cursive;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .bgoverlay {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .container {
+            position: relative;
+            margin: 80px auto 0 auto;
+            width: 320px;
+        }
+
+        .ico {
+            display: block;
+            width: 320px;
+            height: 320px;
+        }
+
+        .open .ico {
+            animation: open 4s;
+            transform: scale(10);
+        }
+
+        .ico .title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-left: -95px;
+            margin-top: -80px;
+            z-index: 4;
+            font-size: 38px;
+            font-family: 'Pacifico', cursive;
+            color: #fff;
+            cursor: pointer;
+            text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+            text-align: center;
+            line-height: 1.1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 190px;
+        }
+
+        .main-text {
+            display: block;
+            line-height: 1.1;
+        }
+
+        .do-text {
+            display: block;
+            margin-top: 8px;
+            font-size: 1.15em;
+        }
+
+        .open .ico .title {
+            opacity: 0;
+            transition: all 0.3s ease;
+            top: -100px;
+        }
+
+        .ico:before,
+        .ico:after,
+        .ico2:before,
+        .ico2:after {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .ico:before,
+        .ico:after,
+        .ico2:before,
+        .ico2:after {
+            display: block;
+            font-size: 20em;
+            color: #ff4081;
+            content: "\f004";
+            font-family: FontAwesome;
+            text-rendering: auto;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .ico2:before,
+        .ico2:after {
+            color: #e91e63;
+        }
+
+        .ico:before {
+            z-index: 3;
+        }
+
+        .ico:after {
+            animation: explode 4s infinite;
+        }
+
+        .ico2:before {
+            animation: explodeSmall 3s infinite;
+        }
+
+        .ico2:after {
+            animation: explodeSmall 2s infinite;
+        }
+
+        .endtext {
+            opacity: 0;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 100vw;
+            padding: 20px;
+            box-sizing: border-box;
+            max-height: 100vh;
+        }
+
+        .open .endtext {
+            opacity: 1;
+            animation: show 2s forwards;
+        }
+
+        .endtext .close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+            font-size: 24px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e91e63;
+        }
+
+        /* Стихотворение */
+        .poem {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 400px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .poem p {
+            font-family: 'Pacifico', cursive;
+            font-size: 20px;
+            color: #e91e63;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Текст благодарности */
+        .message-box {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 450px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .message-box p {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .signature {
+            font-family: 'Pacifico', cursive;
+            font-size: 24px;
+            color: #e91e63;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        @keyframes explode {
+            from {
+                transform: scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        @keyframes explodeSmall {
+            from {
+                transform: scale(1);
+                opacity: 1;
+            }
+            to {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes open {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(10);
+            }
+        }
+
+        @keyframes show {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* АДАПТАЦИЯ ДЛЯ МОБИЛКИ ЧЕРЕЗ SCALE */
+        @media (max-width: 480px) {
+            body {
+                overflow-y: auto;
+            }
+
+            .container {
+                transform: scale(0.85);
+                transform-origin: top center;
+                margin-top: 170px;
+            }
+
+            .open .endtext {
+                transform: translate(-50%, -40%) !important;
+            }
+
+            .endtext {
+                padding: 15px;
+            }
+
+            .endtext .close {
+                top: 10px;
+                right: 10px;
+            }
+
+            .poem {
+                max-width: 94%;
+            }
+
+            .message-box {
+                max-width: 94%;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                transform: scale(0.94);
+                margin-top: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bgoverlay">
+        <div class="container">
+            <span class="ico">
+                <span class="ico2"></span>
+                <span class="title">
+                    <span class="main-text">С Днём<br>Валентина!</span>
+                    <span class="do-text">ДО!</span>
+                </span>
+            </span>
+            <div class="endtext">
+                <span class="close" title="Restart"><i class="fa fa-times"></i></span>
+                
+                <div class="poem">
+                    <p>
+                        В день святого Валентина<br>
+                        Я хочу тебе сказать,<br>
+                        Что поддержки половина<br>
+                        Помогла мне не пропасть!
+                    </p>
+                </div>
+
+                <div class="message-box">
+                    <p>Знаешь, я не особо умею красиво говорить, но хочу сказать спасибо за то, что ты есть.</p>
+                    
+                    <p>Спасибо за поддержку, когда было совсем невесело. Ты реально помогла мне не свихнуться в те моменты.</p>
+                    
+                    <p style="margin-top: 20px; font-style: italic; color: #777; font-size: 14px;">
+                        И вообще... с тобой как-то легче и веселее 💖
+                    </p>
+
+                    <p class="signature">~ Посибооо<3</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const title = document.querySelector('.title');
+            const container = document.querySelector('.container');
+            const closeBtn = document.querySelector('.close');
+
+            title.addEventListener('click', function() {
+                container.classList.add('open');
+            });
+
+            closeBtn.addEventListener('click', function() {
+                container.classList.remove('open');
+            });
+
+            // Для мобилки - тап вместо клика
+            title.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                container.classList.add('open');
+            });
+        });
+    </script>
+</body>
+</html>
